@@ -1,0 +1,5 @@
+{
+  "name": "examin_it",
+  "version": "0.1.0",
+  "description": "한국어 기술 문서의 번역투와 구성을 검토하고 고쳐 쓰며, 작성 맥락을 모르는 sub-agent로 사실관계를 검증한다."
+}

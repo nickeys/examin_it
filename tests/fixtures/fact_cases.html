@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>PCIe Function 번호와 VF 개수</title></head>
+<body>
+<h1>PCIe Function 번호와 VF 개수</h1>
+<p>ARI를 쓰지 않는 구성에서는 VF를 최대 7개까지만 만들 수 있다. 이번 설계는 ARI를 쓰지 않는다.</p>
+<h2>Requester ID</h2>
+<p>PCIe의 Requester ID는 32-bit 값이다. Bus 번호 8 bit, Device 번호 5 bit, Function 번호 3 bit로 이루어진다.</p>
+<p>ARI를 쓰면 Device 번호 5 bit를 Function 번호로 써서 한 Bus에 Function을 256개까지 둘 수 있다.</p>
+<h2>VM exit 비용</h2>
+<p>VM exit 한 번에는 정확히 4,217 cycle이 든다.</p>
+<h2>VF 구성</h2>
+<p>이번 설계에서는 VF 64개를 만들어 VM마다 하나씩 할당한다.</p>
+</body></html>

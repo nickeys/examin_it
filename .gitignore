@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.superpowers/
+*.rewritten.*
+*.review.*
+docs/superpowers/
+*.summary.*
+.omc/

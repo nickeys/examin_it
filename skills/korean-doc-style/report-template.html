@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --bg:#fff; --soft:#f6f8fa;
+          --ok:#1a7f37; --wrong:#cf222e; --unknown:#9a6700; --missing:#8250df; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+         line-height:1.7; word-break:keep-all; }
+  main { max-width:920px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:1.9rem; line-height:1.3; margin:0 0 8px; }
+  h2 { font-size:1.35rem; margin:48px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:32px 0 8px; }
+  p, li { font-size:1rem; }
+  .meta { color:var(--muted); font-size:.9rem; margin-bottom:32px; }
+  .summary { background:var(--soft); border-left:4px solid var(--fg); padding:16px 20px; margin:24px 0; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:.94rem; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); white-space:nowrap; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:.9em; }
+  figure { margin:24px 0; }
+  figcaption { color:var(--muted); font-size:.9rem; text-align:center; }
+  .before { color:var(--muted); text-decoration:line-through; }
+  .after { font-weight:600; }
+  .ok, .wrong, .unknown, .missing { font-weight:600; white-space:nowrap; }
+  .ok { color:var(--ok); } .wrong { color:var(--wrong); }
+  .unknown { color:var(--unknown); } .missing { color:var(--missing); }
+  span.unknown, a.unknown { font-size:.82em; border:1px solid currentColor; border-radius:4px; padding:0 5px; margin-left:4px; }
+  .sources { font-size:.9rem; color:var(--muted); }
+  .sources li { word-break:break-all; }
+  @media print { main { padding:0; } h2 { break-after:avoid; } table, figure { break-inside:avoid; } }
+  details { border:1px solid var(--line, #d5d9dd); margin:8px 0; padding:0 16px; }
+  details > summary { cursor:pointer; padding:12px 0; font-weight:600; }
+  details[open] > summary { border-bottom:1px solid var(--line, #d5d9dd); margin-bottom:12px; }
+  @media print { details > *:not(summary) { display:block; } }
+</style>
+</head>
+<body>
+<main>
+<h1>{{TITLE}}</h1>
+<p class="meta">{{META}}</p>
+{{CONTENT}}
+</main>
+</body>
+</html>
