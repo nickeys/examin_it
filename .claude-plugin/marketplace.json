@@ -1,0 +1,11 @@
+{
+  "name": "examin_it",
+  "owner": { "name": "nickeys" },
+  "plugins": [
+    {
+      "name": "examin_it",
+      "source": "./",
+      "description": "한국어 기술 문서의 번역투와 구성을 검토하고 고쳐 쓰는 Claude Code plugin"
+    }
+  ]
+}

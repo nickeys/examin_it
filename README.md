@@ -1,34 +1,43 @@
 # examin_it
 
-한국어 기술 문서를 검토하고 고쳐 쓰는 Claude Code plugin이다. Claude가 쓴 문서에 남는 번역투 표현과 미괄식 구성을 고치고, 작성 과정을 모르는 sub-agent가 사실관계를 다시 확인한다.
+한국어 기술 문서를 검토하고 고쳐 쓰는 Claude Code plugin이다. Claude로 작성한 문서에서 번역투 문장을 고치고, 결론이 앞에 오도록 구성을 바꾸고, 수치와 논리가 맞는지 확인한다. 사실 확인은 문서 작성 과정을 전혀 모르는 sub-agent가 맡는다.
 
 ## 명령
 
-| 명령 | 하는 일 | 결과물 |
+| 명령 | 기능 | 결과물 |
 |---|---|---|
-| `/examin_it:rewrite [파일 \| 폴더 \| 주소]` | 구성, 문장, 그림, 사실관계를 고쳐 쓴다. | `<이름>.rewritten.<확장자>` |
-| `/examin_it:review [파일 \| 폴더 \| 주소]` | 고치지 않고 검토 의견만 낸다. | `<이름>.review.html` |
-| `/examin_it:summary [파일 \| 폴더 \| 주소]` | 문서를 요약해 정리한다. 원본의 그림은 본문에 살리고, 세부 정보는 접어 두고 펼쳐 본다. | `<이름>.summary.html` |
-| `/examin_it:write <주제>` | 주제를 조사해 보고서를 쓴다. | HTML 보고서 |
-| `/examin_it:term <하고 싶은 말>` | 번역투 표현과 고친 표현을 사용자 사전에 넣는다. | `~/.claude/examin_it/expressions.md` |
+| `/examin_it:rewrite [파일 \| 폴더 \| 주소]` | 문서의 구성, 문장, 그림, 사실관계를 고쳐서 새 문서를 만든다. | `<이름>.rewritten.<확장자>` |
+| `/examin_it:review [파일 \| 폴더 \| 주소]` | 문서는 고치지 않고 검토 의견서를 만든다. | `<이름>.review.html` |
+| `/examin_it:summary [파일 \| 폴더 \| 주소]` | 문서를 요약한다. 원본의 그림은 그대로 싣고, 세부 내용은 접어 두어 필요할 때 펼쳐 볼 수 있다. | `<이름>.summary.html` |
+| `/examin_it:write <주제>` | 주제를 조사해서 보고서를 작성한다. | HTML 보고서 |
+| `/examin_it:term <표현>` | 번역투 표현과 고친 표현을 사용자 사전에 추가한다. | `~/.claude/examin_it/expressions.md` |
 
-- 입력 형식은 html, md, txt, pdf, docx다. 입력을 생략하면 현재 폴더에서 문서를 찾는다.
-- 원본은 고치지 않는다. 같은 이름의 결과 파일이 있으면 `.2`, `.3`을 붙인다.
-- html, md, txt는 같은 형식으로, pdf와 docx는 HTML로 결과가 나온다.
-- 슬라이드 형태의 HTML은 슬라이드 형태를 유지한다.
-- 대화 중에 "이 표현은 번역투야"처럼 말하면 명령 없이도 사용자 사전에 넣는다.
+- html, md, txt, pdf, docx 파일을 읽는다. 입력을 생략하면 현재 폴더에 있는 문서를 찾아서 처리한다.
+- 원본 파일은 수정하지 않는다. 결과 파일과 같은 이름의 파일이 이미 있으면 이름 뒤에 `.2`, `.3`을 붙인다.
+- 결과 파일의 형식은 html, md, txt이면 원본과 같고, pdf와 docx이면 HTML이다.
+- 슬라이드로 만든 HTML은 고친 뒤에도 슬라이드로 남는다.
+- 대화 중에 "이 표현은 번역투야"라고 말하면 `term` 명령을 쓰지 않아도 사용자 사전에 추가한다.
 
 ## 설치
 
-```sh
-claude --plugin-dir /path/to/examin_it
+Claude Code 안에서 아래 명령을 실행한다. Claude Code 2.1.275 이상이 필요하다.
+
+```
+/plugin install examin_it --marketplace nickeys/examin_it
 ```
 
-필요한 것은 Python 3와 `pdftotext`(PDF를 읽을 때만)다. Python package는 따로 설치하지 않는다.
+설치하지 않고 써 보거나 plugin을 고치면서 쓰려면 저장소를 clone한 뒤 폴더를 지정해서 Claude Code를 실행한다.
 
-## 권한
+```sh
+git clone git@github.com:nickeys/examin_it.git
+claude --plugin-dir ./examin_it
+```
 
-검토 한 번에 script 실행, 웹 검색, 웹 페이지 읽기가 여러 번 일어나서 권한 확인 창이 자주 뜬다. 자주 쓴다면 `~/.claude/settings.json`에 아래 항목을 넣는다.
+Python 3가 필요하다. PDF를 읽으려면 `pdftotext`도 설치한다. 따로 설치할 Python package는 없다.
+
+## 권한 설정
+
+문서 하나를 검토하는 동안 script 실행, 웹 검색, 웹 페이지 읽기를 여러 번 하기 때문에 권한 확인 창이 자주 뜬다. 창을 줄이려면 `~/.claude/settings.json`에 아래 항목을 추가한다.
 
 ```json
 {
@@ -43,19 +52,19 @@ claude --plugin-dir /path/to/examin_it
 }
 ```
 
-사내 자료(Jira, Confluence 등)는 해당 MCP 도구가 연결되어 있고 조회 권한을 허용했을 때만 사실 확인에 쓴다. 쓰지 못한 경우에는 결과 요약에 그 사실이 나온다.
+Jira, Confluence 같은 사내 자료는 MCP 도구가 연결되어 있고 조회 권한이 있을 때만 사실 확인에 쓴다. 사내 자료를 보지 못했으면 결과 요약에 적는다.
 
-## 알아 둘 점
+## 동작 방식과 제약
 
-- plugin 폴더 안에 있는 문서에는 결과 파일을 저장하지 못한다. Claude Code가 plugin 폴더에 쓰는 일을 막기 때문이다.
-- claude.ai 주소는 그 주소를 읽는 도구가 session에 연결되어 있을 때만 읽는다. 읽지 못하면 파일로 내려받아 경로를 넘긴다.
-- 웹 검색어에는 공개된 기술 용어만 넣는다. 제품 코드명이나 문서의 문장은 넣지 않는다.
-- 논리는 개수 제한 없이 문서 전체를 점검한다. 결론이 근거에서 나오는지, 모순이나 비약이 없는지 본다.
-- 출처로 하는 사실 확인은 수치와 규격·제품 사양만 대상으로 하고 많아도 5개까지 본다. 그 밖의 사실은 확인하지 않으며, 결과 요약에 그 범위가 나온다.
+- plugin 폴더 안에 있는 문서는 처리하지 못한다. Claude Code가 plugin 폴더에는 파일을 쓰지 못하게 막아서 결과 파일을 저장할 수 없다.
+- claude.ai 주소는 artifact를 읽는 도구가 연결된 session에서만 읽는다. 도구가 없으면 문서를 파일로 내려받은 뒤 파일 경로를 입력한다.
+- 웹 검색어에는 공개된 기술 용어만 쓴다. 제품 코드명이나 문서에 있는 문장은 검색어에 넣지 않는다.
+- 논리는 문서 전체를 점검한다. 결론이 근거로 뒷받침되는지, 모순이나 비약이 없는지 확인한다.
+- 출처를 찾아 확인하는 대상은 수치와 규격·제품 사양이고, 문서 하나에 5개까지 확인한다. 확인하지 않은 항목이 얼마나 되는지는 결과 요약에 적는다.
+- 근거를 찾지 못한 문장은 지우지 않고 문장 끝에 "확인 필요 1"처럼 번호를 단다. 이유와 찾아본 자료는 문서 맨 끝의 "확인이 필요한 항목" 절에 정리한다.
 - sub-agent는 Opus로 실행한다.
-- 사실 확인에서 근거를 찾지 못한 문장은 지우지 않고 번호가 붙은 "확인 필요" 표시를 붙인다. 이유와 찾아본 자료는 문서 맨 끝의 "확인이 필요한 항목" 절에 모은다.
 
-## 구조
+## 폴더 구조
 
 ```
 .claude-plugin/plugin.json
@@ -64,12 +73,12 @@ agents/              style-reviewer, flow-reviewer, fact-checker, diff-checker
 skills/korean-doc-style/
   SKILL.md           문체 규칙 8개와 구성 규칙
   expressions.md     기본 표현 사전
-  references/        입력 처리, agent 결과 형식
-scripts/             본문 추출, 내용 대조, 경로 처리
+  references/        입력 처리 방법, agent 결과 형식
+scripts/             본문 추출, 내용 대조, 결과 파일 경로 계산
 tests/               unittest와 시험용 문서
 ```
 
-## test
+## test 실행
 
 ```sh
 python3 -m unittest discover -s tests
