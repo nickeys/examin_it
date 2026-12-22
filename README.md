@@ -11,6 +11,7 @@
 | `/examin_it:summary [파일 \| 폴더 \| 주소]` | 문서를 요약한다. 원본의 그림은 그대로 싣고, 세부 내용은 접어 두어 필요할 때 펼쳐 볼 수 있다. | `<이름>.summary.html` |
 | `/examin_it:write <주제>` | 주제를 조사해서 보고서를 작성한다. | HTML 보고서 |
 | `/examin_it:term <표현>` | 번역투 표현과 고친 표현을 사용자 사전에 추가한다. | `~/.claude/examin_it/expressions.md` |
+| `/examin_it:contribute [표현]` | 사용자 사전의 항목을 사내 명칭을 지운 형태로 바꿔 공용 사전에 옮긴다. | `skills/korean-doc-style/expressions.md` |
 
 - html, md, txt, pdf, docx 파일을 읽는다. 입력을 생략하면 현재 폴더에 있는 문서를 찾아서 처리한다.
 - 원본 파일은 수정하지 않는다. 결과 파일과 같은 이름의 파일이 이미 있으면 이름 뒤에 `.2`, `.3`을 붙인다.
@@ -64,11 +65,28 @@ Jira, Confluence 같은 사내 자료는 MCP 도구가 연결되어 있고 조�
 - 근거를 찾지 못한 문장은 지우지 않고 문장 끝에 "확인 필요 1"처럼 번호를 단다. 이유와 찾아본 자료는 문서 맨 끝의 "확인이 필요한 항목" 절에 정리한다.
 - sub-agent는 Opus로 실행한다.
 
+## 표현 사전에 항목 추가하기
+
+표현 사전은 두 곳에 있다.
+
+| 사전 | 위치 | 쓰는 사람 |
+|---|---|---|
+| 공용 사전 | 저장소의 `skills/korean-doc-style/expressions.md` | plugin을 쓰는 모든 사람 |
+| 사용자 사전 | `~/.claude/examin_it/expressions.md` | 본인 |
+
+문서를 검토하다가 번역투 표현을 발견하면 `/examin_it:term`으로 사용자 사전에 먼저 추가한다. 다른 사람에게도 쓸모가 있는 항목은 아래 순서로 공용 사전에 옮긴다.
+
+1. 저장소를 clone한 폴더에서 `/examin_it:contribute`를 실행한다.
+2. 사내 명칭을 지우고 예문을 바꾼 결과를 확인한다.
+3. 바뀐 `expressions.md`를 commit해서 pull request로 올린다.
+
+공용 사전은 공개되는 파일이다. 제품 코드명, 프로젝트 이름, 사내 문서의 문장은 넣지 않는다.
+
 ## 폴더 구조
 
 ```
 .claude-plugin/plugin.json
-commands/            review, rewrite, summary, write, term
+commands/            review, rewrite, summary, write, term, contribute
 agents/              style-reviewer, flow-reviewer, fact-checker, diff-checker
 skills/korean-doc-style/
   SKILL.md           문체 규칙 8개와 구성 규칙
