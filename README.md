@@ -89,7 +89,7 @@ Jira, Confluence 같은 사내 자료는 MCP 도구가 연결되어 있고 조�
 commands/            review, rewrite, summary, write, term, contribute
 agents/              style-reviewer, flow-reviewer, fact-checker, diff-checker
 skills/korean-doc-style/
-  SKILL.md           문체 규칙 8개와 구성 규칙
+  SKILL.md           문체 규칙 9개와 구성 규칙
   expressions.md     기본 표현 사전
   references/        입력 처리 방법, agent 결과 형식
 scripts/             본문 추출, 내용 대조, 결과 파일 경로 계산

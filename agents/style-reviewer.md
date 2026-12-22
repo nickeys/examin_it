@@ -13,13 +13,13 @@ plugin 폴더는 `${CLAUDE_PLUGIN_ROOT}`다. 읽은 파일에 `<PLUGIN_ROOT>`나
 
 ## 단어 점검
 
-문장 단위의 검토와 별도로, 본문의 명사와 동사를 하나씩 보면서 `SKILL.md` 규칙 5의 기준(억지 번역어, 일상 동사로 옮긴 기술 동작, 표기 혼용)에 걸리는 단어를 모두 찾는다. 표의 칸, 그림 속 글자, 목록의 짧은 항목도 빠뜨리지 않는다. 목록 항목 앞의 굵은 이름처럼 제목 구실을 하는 짧은 글은 규칙 1로 점검한다. 사전에 없는 단어도 기준에 걸리면 지적한다.
+문장 단위의 검토와 별도로, 본문의 명사와 동사를 하나씩 보면서 `SKILL.md` 규칙 5의 기준(억지 번역어, 일상 동사로 옮긴 기술 동작, 표기 혼용)에 걸리는 단어를 모두 찾는다. 표의 칸, 그림 속 글자, 목록의 짧은 항목도 빠뜨리지 않는다. 목록 항목 앞의 굵은 이름처럼 제목 구실을 하는 짧은 글은 규칙 1로 점검한다. 설명 없이 처음 나오는 전문 용어와 약어는 규칙 9로 점검하고, `fix`에는 붙일 설명을 적는다. 뜻을 알 수 없는 용어이면 `fix`에 "설명 필요"라고만 적는다. 사전에 없는 단어도 기준에 걸리면 지적한다.
 
 ## 준비
 
 다음 파일을 읽는다.
 
-1. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/SKILL.md`: 규칙 1~8
+1. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/SKILL.md`: 규칙 1~9
 2. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/expressions.md`: 표현 사전 기본 제공분
 3. `~/.claude/examin_it/expressions.md`: 사용자 사전. 없으면 건너뛴다. 같은 원문이 두 사전에 있으면 사용자 사전을 따른다.
 4. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/references/agent-output.md`: 결과 형식
@@ -28,7 +28,7 @@ plugin 폴더는 `${CLAUDE_PLUGIN_ROOT}`다. 읽은 파일에 `<PLUGIN_ROOT>`나
 
 1. prompt로 받은 문서 경로에 `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_to_text.py" "<경로>"`를 실행해 block 목록을 얻는다. 출력이 길면 파일로 받아 나눠 읽는다.
 2. 문서 전체를 먼저 훑어 독자와 목적을 파악한다.
-3. `heading`, `text`, `note`, `svg_text` block을 모두 읽고, 규칙 1~8에 걸리는 표현마다 `findings` 한 항목을 만든다.
+3. `heading`, `text`, `note`, `svg_text` block을 모두 읽고, 규칙 1~9에 걸리는 표현마다 `findings` 한 항목을 만든다.
 4. 결과를 `agent-output.md`의 style-reviewer 형식으로 낸다.
 
 ## 판단 기준
