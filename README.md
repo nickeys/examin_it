@@ -11,7 +11,6 @@
 | `/examin_it:summary [파일 \| 폴더 \| 주소]` | 문서를 요약한다. 원본의 그림은 그대로 싣고, 세부 내용은 접어 두어 필요할 때 펼쳐 볼 수 있다. | `<이름>.summary.html` |
 | `/examin_it:write <주제>` | 주제를 조사해서 보고서를 작성한다. | HTML 보고서 |
 | `/examin_it:term <표현>` | 번역투 표현과 고친 표현을 사용자 사전에 추가한다. | `~/.claude/examin_it/expressions.md` |
-| `/examin_it:contribute [표현]` | 사용자 사전의 항목을 사내 명칭을 지운 형태로 바꿔 공용 사전에 옮긴다. | `skills/korean-doc-style/expressions.md` |
 
 - html, md, txt, pdf, docx 파일을 읽는다. 입력을 생략하면 현재 폴더에 있는 문서를 찾아서 처리한다.
 - 원본 파일은 수정하지 않는다. 결과 파일과 같은 이름의 파일이 이미 있으면 이름 뒤에 `.2`, `.3`을 붙인다.
@@ -74,19 +73,24 @@ Jira, Confluence 같은 사내 자료는 MCP 도구가 연결되어 있고 조�
 | 공용 사전 | 저장소의 `skills/korean-doc-style/expressions.md` | plugin을 쓰는 모든 사람 |
 | 사용자 사전 | `~/.claude/examin_it/expressions.md` | 본인 |
 
-문서를 검토하다가 번역투 표현을 발견하면 `/examin_it:term`으로 사용자 사전에 먼저 추가한다. 다른 사람에게도 쓸모가 있는 항목은 아래 순서로 공용 사전에 옮긴다.
+문서를 검토하다가 번역투 표현을 발견하면 `/examin_it:term`으로 사용자 사전에 추가한다. 사용자 사전은 본인이 실행할 때만 적용된다.
 
-1. 저장소를 clone한 폴더에서 `/examin_it:contribute`를 실행한다.
-2. 사내 명칭을 지우고 예문을 바꾼 결과를 확인한다.
-3. 바뀐 `expressions.md`를 commit해서 pull request로 올린다.
+공용 사전은 저장소 관리자가 관리한다. 다른 사람에게도 쓸모가 있는 항목은 저장소의 GitHub issue에 아래 형식으로 제안한다.
 
-공용 사전은 공개되는 파일이다. 제품 코드명, 프로젝트 이름, 사내 문서의 문장은 넣지 않는다.
+```
+- 원문: 번역투 표현이 들어간 문장
+  고침: 고쳐 쓴 문장
+  유형: 규칙 번호와 이름
+  이유: 고친 이유
+```
+
+issue는 다른 사람도 읽는다. 제품 코드명, 프로젝트 이름, 사내 문서의 문장은 적지 않고, 예문은 공개된 기술 소재로 바꿔서 적는다.
 
 ## 폴더 구조
 
 ```
 .claude-plugin/plugin.json
-commands/            review, rewrite, summary, write, term, contribute
+commands/            review, rewrite, summary, write, term
 agents/              style-reviewer, flow-reviewer, fact-checker, diff-checker
 skills/korean-doc-style/
   SKILL.md           문체 규칙 9개와 구성 규칙
