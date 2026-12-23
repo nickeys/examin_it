@@ -5,4 +5,5 @@ __pycache__/
 *.review.*
 docs/superpowers/
 *.summary.*
+*.resolved.*
 .omc/

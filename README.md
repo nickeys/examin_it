@@ -9,6 +9,7 @@
 | `/examin_it:rewrite [파일 \| 폴더 \| 주소]` | 문서의 구성, 문장, 그림, 사실관계를 고쳐서 새 문서를 만든다. | `<이름>.rewritten.<확장자>` |
 | `/examin_it:review [파일 \| 폴더 \| 주소]` | 문서는 고치지 않고 검토 의견서를 만든다. | `<이름>.review.html` |
 | `/examin_it:summary [파일 \| 폴더 \| 주소]` | 문서를 요약한다. 원본의 그림은 그대로 싣고, 세부 내용은 접어 두어 필요할 때 펼쳐 볼 수 있다. | `<이름>.summary.html` |
+| `/examin_it:resolve <파일> [항목 번호]` | 문서에 남은 "확인 필요" 항목을 조사한다. 확인된 항목은 출처를 붙이고 표시를 지우며, 틀린 문장은 고친다. | `<이름>.resolved.<확장자>` |
 | `/examin_it:write <주제>` | 주제를 조사해서 보고서를 작성한다. | HTML 보고서 |
 | `/examin_it:term <표현>` | 번역투 표현과 고친 표현을 사용자 사전에 추가한다. | `~/.claude/examin_it/expressions.md` |
 
@@ -90,8 +91,8 @@ issue는 다른 사람도 읽는다. 제품 코드명, 프로젝트 이름, 사�
 
 ```
 .claude-plugin/plugin.json
-commands/            review, rewrite, summary, write, term
-agents/              style-reviewer, flow-reviewer, fact-checker, diff-checker
+commands/            review, rewrite, summary, resolve, write, term
+agents/              style-reviewer, flow-reviewer, fact-checker, claim-researcher, diff-checker
 skills/korean-doc-style/
   SKILL.md           문체 규칙 9개와 구성 규칙
   expressions.md     기본 표현 사전

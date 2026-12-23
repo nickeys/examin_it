@@ -49,6 +49,13 @@ class TestFindDocs(unittest.TestCase):
                 touch(os.path.join(d, n))
             self.assertEqual([os.path.basename(x) for x in find_docs(d)], ["a.md"])
 
+    def test_resolved_output_is_not_a_document(self):
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("a.md", "a.rewritten.resolved.md"):
+                touch(os.path.join(d, n))
+            touch(os.path.join(d, "b.resolved.html"))
+            self.assertEqual([os.path.basename(x) for x in find_docs(d)], ["a.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

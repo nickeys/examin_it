@@ -4,7 +4,7 @@ import os
 import sys
 
 EXTENSIONS = (".html", ".htm", ".md", ".txt", ".pdf", ".docx")
-OUTPUT_MARKS = (".rewritten.", ".review.", ".summary.")
+OUTPUT_MARKS = (".rewritten.", ".review.", ".summary.", ".resolved.")
 
 
 def find_docs(folder):

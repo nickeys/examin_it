@@ -48,6 +48,22 @@
 - `scope`: 점검한 핵심 주장의 수와 점검하지 않은 주장의 대략적인 수.
 - `sources_available.internal`: 실제로 쓸 수 있었던 사내 자료의 종류. 없으면 빈 배열
 
+## claim-researcher
+
+```json
+{"sources_available": {"web": true, "internal": []},
+ "items": [{"number": 3, "quote": "문서에서 그대로 따온 문장", "verdict": "틀림",
+            "source": "https://…", "fix": "고칠 문장",
+            "searched": ["이번에 열어 본 자료의 제목과 주소"], "note": null}]}
+```
+
+- `number`: 문서의 "확인 필요" 번호
+- `verdict`: `"확인됨"`, `"틀림"`, `"확인 불가"`, `"작성자 판단 필요"` 중 하나
+- `source`: `"확인됨"`과 `"틀림"`에는 반드시 있어야 한다. 없으면 `null`
+- `fix`: `"틀림"`이면 고칠 문장. 그 밖에는 `null`
+- `searched`: 열어 봤지만 판정에 쓰지 못한 자료까지 모두 적는다.
+- `note`: 일부만 확인됐거나 2차 자료로 판정했을 때 그 내용. 없으면 `null`
+
 ## diff-checker
 
 ```json
