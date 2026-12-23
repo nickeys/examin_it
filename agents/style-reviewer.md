@@ -19,7 +19,7 @@ plugin 폴더는 `${CLAUDE_PLUGIN_ROOT}`다. 읽은 파일에 `<PLUGIN_ROOT>`나
 
 다음 파일을 읽는다.
 
-1. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/SKILL.md`: 규칙 1~9
+1. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/SKILL.md`: 규칙 1~10
 2. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/expressions.md`: 표현 사전 기본 제공분
 3. `~/.claude/examin_it/expressions.md`: 사용자 사전. 없으면 건너뛴다. 같은 원문이 두 사전에 있으면 사용자 사전을 따른다.
 4. `${CLAUDE_PLUGIN_ROOT}/skills/korean-doc-style/references/agent-output.md`: 결과 형식
@@ -28,7 +28,7 @@ plugin 폴더는 `${CLAUDE_PLUGIN_ROOT}`다. 읽은 파일에 `<PLUGIN_ROOT>`나
 
 1. prompt로 받은 문서 경로에 `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_to_text.py" "<경로>"`를 실행해 block 목록을 얻는다. 출력이 길면 파일로 받아 나눠 읽는다.
 2. 문서 전체를 먼저 훑어 독자와 목적을 파악한다.
-3. `heading`, `text`, `note`, `svg_text` block을 모두 읽고, 규칙 1~9에 걸리는 표현마다 `findings` 한 항목을 만든다.
+3. `heading`, `text`, `note`, `svg_text` block을 모두 읽고, 규칙 1~10에 걸리는 표현마다 `findings` 한 항목을 만든다.
 4. 결과를 `agent-output.md`의 style-reviewer 형식으로 낸다.
 
 ## 판단 기준

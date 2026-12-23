@@ -12,7 +12,7 @@
 ```
 
 - `block_id`: `doc_to_text.py`가 매긴 block의 id
-- `rule`: `SKILL.md`의 규칙 번호 1~8
+- `rule`: `SKILL.md`의 규칙 번호 1~10
 - 규칙 1에 걸린 제목이 주장을 담고 있으면 `suggestion`을 "제목: …\n첫 문장: …" 두 줄로 쓴다.
 
 ## flow-reviewer
