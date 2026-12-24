@@ -94,7 +94,7 @@ issue는 다른 사람도 읽는다. 제품 코드명, 프로젝트 이름, 사�
 commands/            review, rewrite, summary, resolve, write, term
 agents/              style-reviewer, flow-reviewer, fact-checker, claim-researcher, diff-checker
 skills/korean-doc-style/
-  SKILL.md           문체 규칙 10개와 구성 규칙
+  SKILL.md           문체 규칙 11개와 구성 규칙
   expressions.md     기본 표현 사전
   references/        입력 처리 방법, agent 결과 형식
 scripts/             본문 추출, 내용 대조, 결과 파일 경로 계산
